@@ -70,7 +70,7 @@
         50% { opacity: 1; transform: scale(1.5); }
     }
 
-    /* ===== HEADER ===== */
+    /* ===== HEADER MEJORADO CON DECORACIÓN ===== */
     header {
         position: relative;
         z-index: 10;
@@ -81,7 +81,7 @@
         justify-content: center;
         align-items: center;
         overflow: hidden;
-        padding: 60px 30px;
+        padding: 80px 30px 60px;
         isolation: isolate;
     }
 
@@ -107,12 +107,44 @@
         z-index: -1;
     }
 
+    /* Decoración de fondo: flores y moños */
+    .header-decoration {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .deco-flower {
+        position: absolute;
+        font-size: 3.5rem;
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 30px rgba(255, 77, 109, 0.4));
+        animation: floatDeco 6s ease-in-out infinite;
+        opacity: 0.85;
+    }
+
+    .deco-flower:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; font-size: 4rem; }
+    .deco-flower:nth-child(2) { top: 15%; right: 8%; animation-delay: 1s; font-size: 3rem; }
+    .deco-flower:nth-child(3) { bottom: 20%; left: 8%; animation-delay: 2s; font-size: 3.5rem; }
+    .deco-flower:nth-child(4) { bottom: 15%; right: 5%; animation-delay: 1.5s; font-size: 4rem; }
+    .deco-flower:nth-child(5) { top: 45%; left: 3%; animation-delay: 0.5s; font-size: 2.5rem; }
+    .deco-flower:nth-child(6) { top: 50%; right: 3%; animation-delay: 2.5s; font-size: 2.5rem; }
+    .deco-flower:nth-child(7) { top: 30%; left: 50%; animation-delay: 3s; font-size: 2rem; opacity: 0.5; }
+    .deco-flower:nth-child(8) { bottom: 35%; right: 50%; animation-delay: 1.8s; font-size: 2rem; opacity: 0.5; }
+
+    @keyframes floatDeco {
+        0%, 100% { transform: translateY(0) rotate(-5deg) scale(1); }
+        50% { transform: translateY(-15px) rotate(5deg) scale(1.1); }
+    }
+
     .header-content {
         position: relative;
         z-index: 5;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 90px;
+        gap: 100px;
         align-items: center;
         max-width: 1350px;
         width: 100%;
@@ -124,10 +156,12 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 24px;
-        padding-right: 20px;
+        gap: 28px;
+        padding-right: 30px;
+        position: relative;
     }
 
+    /* Badge con marco decorativo */
     .anniversary-badge {
         font-family: 'Poppins', sans-serif;
         font-size: clamp(0.7rem, 1.6vw, 1rem);
@@ -137,20 +171,59 @@
         animation: fadeInDown 1.5s ease;
         text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 2px 10px rgba(0,0,0,0.9);
         font-weight: 600;
+        position: relative;
+        padding: 12px 28px;
+        background: rgba(20, 0, 15, 0.6);
+        border: 2px solid rgba(255, 215, 0, 0.6);
+        border-radius: 50px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 8px 32px rgba(255, 77, 109, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
+    /* Título con profundidad 3D */
     h1.main-title {
         font-family: 'Great Vibes', cursive;
-        font-size: clamp(2.2rem, 6vw, 5rem);
+        font-size: clamp(2.6rem, 6.5vw, 5.5rem);
         background: linear-gradient(45deg, #ff4d6d, #ffd700, #ff8fa3, #9d4edd, #ff4d6d);
         background-size: 300% 300%;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
         animation: gradientText 4s ease infinite, fadeInUp 2s ease;
-        line-height: 1;
-        filter: drop-shadow(0 4px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 40px rgba(255, 77, 109, 0.7));
+        line-height: 1.35;
+        padding: 15px 0 20px;
+        margin: 0;
+        filter:
+            drop-shadow(0 4px 25px rgba(0, 0, 0, 0.95))
+            drop-shadow(0 0 40px rgba(255, 77, 109, 0.7))
+            drop-shadow(2px 2px 0 rgba(157, 78, 221, 0.3))
+            drop-shadow(4px 4px 0 rgba(201, 24, 74, 0.2));
         text-align: left;
+        display: block;
+        overflow: visible;
+        position: relative;
+    }
+
+    /* Moño decorativo al lado del título */
+    .title-wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .title-ribbon {
+        position: absolute;
+        top: -20px;
+        right: -30px;
+        font-size: 2.5rem;
+        animation: ribbonFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+        z-index: 6;
+    }
+
+    @keyframes ribbonFloat {
+        0%, 100% { transform: translateY(0) rotate(-10deg); }
+        50% { transform: translateY(-8px) rotate(10deg); }
     }
 
     @keyframes gradientText {
@@ -168,14 +241,44 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Nombres con contenedor decorativo */
+    .names-wrapper {
+        position: relative;
+        display: inline-block;
+        padding: 12px 30px;
+        width: 100%;
+    }
+
+    .names-wrapper::before,
+    .names-wrapper::after {
+        content: '❦';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.8rem;
+        color: var(--gold);
+        text-shadow: 0 0 15px var(--gold), 0 0 30px var(--pink);
+        animation: pulse 2s infinite;
+    }
+
+    .names-wrapper::before { left: 0; }
+    .names-wrapper::after { right: 0; }
+
     .names {
         font-family: 'Great Vibes', cursive;
         font-size: clamp(1.6rem, 4vw, 2.8rem);
         color: #ffd6e0;
         animation: pulse 2s ease-in-out infinite, fadeInUp 2.5s ease;
-        text-shadow: 0 0 25px rgba(255, 77, 109, 1), 0 3px 15px rgba(0,0,0,0.95), 0 0 50px rgba(157, 78, 221, 0.8);
+        text-shadow:
+            0 0 25px rgba(255, 77, 109, 1),
+            0 3px 15px rgba(0,0,0,0.95),
+            0 0 50px rgba(157, 78, 221, 0.8),
+            2px 2px 0 rgba(157, 78, 221, 0.4);
         font-weight: 700;
-        line-height: 1.2;
+        line-height: 1.3;
+        padding: 4px 30px;
+        display: block;
+        text-align: center;
     }
 
     @keyframes pulse {
@@ -183,6 +286,7 @@
         50% { transform: scale(1.04); }
     }
 
+    /* Subtítulo con marco de cristal */
     .subtitle {
         font-family: 'Poppins', sans-serif;
         font-size: clamp(0.8rem, 1.6vw, 1rem);
@@ -192,25 +296,67 @@
         animation: fadeInUp 3s ease;
         text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 20px rgba(255, 77, 109, 0.6);
         text-align: left;
+        margin-top: 4px;
+        padding: 18px 22px;
+        background: rgba(20, 0, 15, 0.55);
+        border-left: 3px solid var(--gold);
+        border-radius: 0 15px 15px 0;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
     }
 
+    /* Columna de foto con decoración */
     .header-photo-col {
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 14px;
-        padding-left: 20px;
+        padding-left: 30px;
+        position: relative;
     }
+
+    /* Marco decorativo de la foto */
+    .photo-frame {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        padding: 15px;
+        background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 77, 109, 0.3), rgba(157, 78, 221, 0.3));
+        border-radius: 35px;
+        box-shadow:
+            0 30px 80px rgba(255, 77, 109, 0.5),
+            0 0 60px rgba(255, 215, 0, 0.4),
+            inset 0 0 30px rgba(255, 255, 255, 0.1);
+        animation: frameGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes frameGlow {
+        from { box-shadow: 0 30px 80px rgba(255, 77, 109, 0.5), 0 0 60px rgba(255, 215, 0, 0.4), inset 0 0 30px rgba(255,255,255,0.1); }
+        to { box-shadow: 0 30px 80px rgba(255, 77, 109, 0.8), 0 0 90px rgba(255, 215, 0, 0.7), inset 0 0 30px rgba(255,255,255,0.2); }
+    }
+
+    .photo-frame::before,
+    .photo-frame::after {
+        content: '✿';
+        position: absolute;
+        font-size: 2.5rem;
+        color: var(--gold);
+        text-shadow: 0 0 20px var(--gold), 0 0 40px var(--pink);
+        z-index: 10;
+        animation: pulse 2s infinite;
+    }
+
+    .photo-frame::before { top: -20px; left: -20px; }
+    .photo-frame::after { bottom: -20px; right: -20px; }
 
     .hero-photo {
         width: 100%;
-        max-width: 500px;
         aspect-ratio: 4 / 3;
-        border-radius: 25px;
+        border-radius: 22px;
         overflow: hidden;
-        border: 4px solid rgba(255, 215, 0, 0.75);
-        box-shadow: 0 25px 70px rgba(255, 77, 109, 0.7), 0 0 60px rgba(255, 215, 0, 0.5), inset 0 0 30px rgba(255, 143, 163, 0.2);
+        border: 3px solid rgba(255, 215, 0, 0.8);
+        box-shadow: inset 0 0 30px rgba(255, 143, 163, 0.2);
         animation: heroPhotoIn 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s both, heroFloat 4s ease-in-out infinite 2.6s;
         position: relative;
         cursor: pointer;
@@ -233,6 +379,11 @@
         text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 0 20px var(--pink);
         font-weight: 600;
         animation: fadeInUp 3.5s ease;
+        padding: 10px 25px;
+        background: rgba(20, 0, 15, 0.6);
+        border: 1px solid rgba(255, 215, 0, 0.4);
+        border-radius: 30px;
+        backdrop-filter: blur(8px);
     }
 
     @keyframes heroPhotoIn {
@@ -410,11 +561,31 @@
     @keyframes slideInBottom { 0% { opacity: 0; transform: translateY(120px) scale(0.8); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes zoomIn { 0% { opacity: 0; transform: scale(0.3); } 100% { opacity: 1; transform: scale(1); } }
 
-    .story-text-box { padding: 10px; position: relative; opacity: 0; }
+    .story-text-box {
+        padding: 10px;
+        position: relative;
+        opacity: 0;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
     .story-section .story-text-box { animation: fadeInUp 1s ease 0.5s forwards; }
 
-    .story-3 .story-text-box, .story-6 .story-text-box, .story-9 .story-text-box { text-align: right; }
-    .story-4 .story-text-box, .story-7 .story-text-box { text-align: left; }
+    .story-1 .story-text-box,
+    .story-2 .story-text-box,
+    .story-3 .story-text-box,
+    .story-4 .story-text-box,
+    .story-5 .story-text-box,
+    .story-6 .story-text-box,
+    .story-7 .story-text-box,
+    .story-8 .story-text-box,
+    .story-9 .story-text-box {
+        text-align: left;
+        align-items: flex-start;
+    }
 
     .story-number {
         font-family: 'Great Vibes', cursive;
@@ -423,6 +594,7 @@
         line-height: 1;
         margin-bottom: 5px;
         text-shadow: 0 0 25px rgba(255, 215, 0, 0.7), 0 2px 10px rgba(0,0,0,0.8);
+        align-self: flex-start;
     }
 
     .story-title {
@@ -432,6 +604,8 @@
         margin-bottom: 18px;
         text-shadow: 0 2px 15px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 215, 0, 0.8);
         line-height: 1.2;
+        text-align: left;
+        width: 100%;
     }
 
     .story-poem {
@@ -444,6 +618,7 @@
         white-space: pre-line;
         letter-spacing: 0.3px;
         text-align: justify;
+        width: 100%;
     }
 
     /* ===== SECCIONES ESPECIALES ===== */
@@ -1039,7 +1214,7 @@
         box-shadow: 0 0 30px var(--gold);
     }
 
-    /* COLLAGE */
+    /* ===== COLLAGE 3x3 ===== */
     .collage-section {
         position: relative;
         z-index: 10;
@@ -1072,11 +1247,11 @@
     }
 
     .collage-grid {
-        max-width: 1200px;
+        max-width: 1000px;
         margin: 0 auto;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 15px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
     }
 
     .collage-item {
@@ -1090,10 +1265,15 @@
         cursor: pointer;
     }
 
-    .collage-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .collage-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
 
     .collage-item:hover {
-        transform: scale(1.08) rotate(2deg);
+        transform: scale(1.05) rotate(1deg);
         border-color: var(--gold);
         box-shadow: 0 15px 50px rgba(255, 77, 109, 0.7), 0 0 30px rgba(255, 215, 0, 0.5);
         z-index: 5;
@@ -1115,10 +1295,7 @@
 
     .collage-item:hover::after { transform: translate(-50%, -50%) scale(1); opacity: 1; }
 
-    .collage-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1; }
-    .collage-item:nth-child(6) { grid-column: span 2; }
-
-    /* SECCIÓN FINAL */
+    /* ===== SECCIÓN FINAL ===== */
     .final-section {
         position: relative;
         z-index: 10;
@@ -1421,15 +1598,24 @@
     @media (max-width: 900px) {
         .header-content {
             grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 50px;
             text-align: center;
             padding: 0 20px;
         }
-        .header-text { align-items: center; text-align: center; padding-right: 0; }
+        .header-text {
+            align-items: center;
+            text-align: center;
+            padding-right: 0;
+            gap: 20px;
+        }
         h1.main-title { text-align: center; }
-        .subtitle { text-align: center; }
+        .subtitle { text-align: center; border-left: none; border-top: 3px solid var(--gold); border-radius: 15px; }
         .hero-photo { max-width: 100%; }
         .header-photo-col { padding-left: 0; }
+        .title-ribbon { right: 0; top: -30px; font-size: 2rem; }
+        .deco-flower { font-size: 2rem !important; opacity: 0.6; }
+        .names-wrapper::before,
+        .names-wrapper::after { font-size: 1.2rem; }
 
         .story-container {
             grid-template-columns: 1fr !important;
@@ -1438,7 +1624,12 @@
         .story-section:nth-of-type(even) .story-image-box { order: 1; }
         .story-section:nth-of-type(even) .story-text-box { order: 2; }
         .story-image-box { max-width: 500px; margin: 0 auto; }
-        .story-text-box { text-align: center !important; }
+        .story-text-box {
+            text-align: center !important;
+            align-items: center !important;
+        }
+        .story-number { align-self: center; }
+        .story-title { text-align: center; }
         .story-poem { text-align: center; }
 
         .counter-grid { grid-template-columns: repeat(3, 1fr); }
@@ -1448,14 +1639,18 @@
         .timeline-item { width: 100%; left: 0 !important; text-align: left !important; padding-left: 55px; padding-right: 10px; }
         .timeline-item::before { left: 10px !important; right: auto !important; }
 
-        .collage-grid { grid-template-columns: repeat(3, 1fr); }
-        .collage-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-        .collage-item:nth-child(6) { grid-column: span 1; }
+        .collage-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 600px) {
         header { padding: 60px 15px 40px; }
         .story-section, .special-section { padding: 50px 15px; }
+
+        h1.main-title {
+            font-size: clamp(2.4rem, 9vw, 3.5rem);
+            line-height: 1.3;
+            padding: 10px 0 15px;
+        }
 
         .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .counter-box { padding: 15px 8px; }
@@ -1472,9 +1667,7 @@
         .quiz-box { padding: 20px 15px; }
         .quiz-option { padding: 12px 15px; font-size: 0.85rem; }
 
-        .collage-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .collage-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
-        .collage-item:nth-child(6) { grid-column: span 1; }
+        .collage-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 
         .btn-yes { padding: 18px 45px; }
         .modal-content { padding: 25px 18px; }
@@ -1482,11 +1675,14 @@
         .modal-title { font-size: clamp(1.6rem, 7vw, 2.2rem); }
         .section-divider { font-size: 1.2rem; letter-spacing: 10px; padding: 20px 10px; }
         .lightbox-close { font-size: 2rem; width: 44px; height: 44px; top: 15px; right: 15px; }
+        .photo-frame::before,
+        .photo-frame::after { font-size: 1.5rem; }
     }
 
     @media (max-width: 400px) {
         .story-image-box { aspect-ratio: 1 / 1; }
         .counter-grid { grid-template-columns: repeat(2, 1fr); }
+        .collage-grid { grid-template-columns: repeat(2, 1fr); }
     }
 </style>
 </head>
@@ -1496,19 +1692,32 @@
 
 <!-- HEADER -->
 <header>
+    <!-- Decoración de flores -->
+    <div class="header-decoration">
+        <span class="deco-flower">🌺</span>
+        <span class="deco-flower">🌸</span>
+    </div>
+
     <div class="header-content">
         <div class="header-text">
-            <div class="anniversary-badge">✦ Nuestro Primer Aniversario ✦</div>
-            <h1 class="main-title">Feliz Aniversario</h1>
-            <div class="names">Aimp3 &amp; Kbezuko</div>
+            <div class="anniversary-badge">✦ Nuestro Primer Aniversario</div>
+            <div class="title-wrapper">
+                <span class="title-ribbon">🎀</span>
+                <h1 class="main-title">Feliz Aniversario</h1>
+            </div>
+            <div class="names-wrapper">
+                <div class="names">Aimp3 &amp; Kbezuko</div>
+            </div>
             <p class="subtitle">
                 Un año lleno de amor, risas, aventuras y momentos inolvidables.
                 Gracias por ser mi persona favorita en el mundo. ¡Te amo con todo mi corazón!
             </p>
         </div>
         <div class="header-photo-col">
-            <div class="hero-photo" data-src="fotoinicio.png">
-                <img src="fotoinicio.png" alt="Nuestro inicio">
+            <div class="photo-frame">
+                <div class="hero-photo" data-src="fotoinicio.png">
+                    <img src="fotoinicio.png" alt="Nuestro inicio">
+                </div>
             </div>
             <div class="hero-photo-label">Nuestro Inicio</div>
         </div>
@@ -1863,8 +2072,6 @@ la más dulce de mi corazón.</p>
     <h2 class="special-title">Nuestra Canción</h2>
     <p class="special-subtitle">La música que nos representa</p>
     <div class="special-content">
-
-        <!-- Widget de video de YouTube visible -->
         <div class="video-widget">
             <iframe
                 src="https://www.youtube.com/embed/RgTfbJEjog4?rel=0&modestbranding=1"
@@ -1940,7 +2147,7 @@ la más dulce de mi corazón.</p>
 
 <div class="section-divider">❤ ❤ ❤</div>
 
-<!-- Collage final -->
+<!-- Collage final 3x3 -->
 <section class="collage-section">
     <h2 class="collage-title">Nuestro Collage de Amor</h2>
     <p class="collage-subtitle">Todos nuestros momentos en un solo lugar</p>
